@@ -1,0 +1,3 @@
+# dockerhost: services on top of the common 50-cache22.preset
+# (which already enables NetworkManager, sshd, resolved, timesyncd, fstrim).
+enable docker.service

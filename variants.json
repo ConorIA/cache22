@@ -3,51 +3,57 @@
   "variants": [
     {
       "id": "arch-server",
-      "label": "Arch — Headless server / container host",
+      "label": "Arch \u2014 Headless server / container host",
       "description": "Vanilla Arch (mainline linux 7.x, DKMS r8125 + r8152 + broadcom + nvidia-open). Containers (podman, docker, distrobox, incus), libvirt+qemu, cockpit web admin. NVIDIA driver included.",
-      "image": "ghcr.io/cmspam/cache22-arch-server:rolling"
+      "image": "ghcr.io/ConorIA/cache22-arch-server:rolling"
     },
     {
       "id": "arch-kde",
-      "label": "Arch — KDE Plasma desktop",
+      "label": "Arch \u2014 KDE Plasma desktop",
       "description": "Vanilla Arch + Plasma 6 desktop, full gaming stack (Steam, gamescope, mangohud, lutris, sunshine, Xbox controller), SteamOS-style switchable gamescope session, NVIDIA proprietary driver.",
-      "image": "ghcr.io/cmspam/cache22-arch-kde:rolling"
+      "image": "ghcr.io/ConorIA/cache22-arch-kde:rolling"
     },
     {
       "id": "arch-gnome",
-      "label": "Arch — GNOME desktop",
+      "label": "Arch \u2014 GNOME desktop",
       "description": "Vanilla Arch + GNOME Shell desktop, full gaming stack (Steam, gamescope, mangohud, lutris, sunshine, Xbox controller), NVIDIA proprietary driver. No SteamOS session switcher (KDE-only today).",
-      "image": "ghcr.io/cmspam/cache22-arch-gnome:rolling"
+      "image": "ghcr.io/ConorIA/cache22-arch-gnome:rolling"
     },
     {
       "id": "arch-hyprland",
-      "label": "Arch — Hyprland desktop",
+      "label": "Arch \u2014 Hyprland desktop",
       "description": "Vanilla Arch + Hyprland Wayland compositor (waybar, rofi, swaync, hyprlock/hypridle/hyprpaper) behind the same plasma-login-manager greeter the kde variants use, full gaming stack (Steam, gamescope, mangohud, lutris, sunshine), NVIDIA proprietary driver. System-wide default config in /etc/xdg/hypr; bring your own dotfiles.",
-      "image": "ghcr.io/cmspam/cache22-arch-hyprland:rolling"
+      "image": "ghcr.io/ConorIA/cache22-arch-hyprland:rolling"
     },
     {
       "id": "cachy-server",
-      "label": "CachyOS — Headless server / container host",
+      "label": "CachyOS \u2014 Headless server / container host",
       "description": "Default CachyOS 7.x kernel (clang+ThinLTO, AutoFDO-profiled, EEVDF scheduler) with pre-built zfs + r8125 + nvidia-open modules. Containers (podman, docker, distrobox, incus), libvirt+qemu, cockpit web admin. NVIDIA driver included.",
-      "image": "ghcr.io/cmspam/cache22-cachy-server:rolling"
+      "image": "ghcr.io/ConorIA/cache22-cachy-server:rolling"
     },
     {
       "id": "cachy-kde",
-      "label": "CachyOS — KDE Plasma desktop",
+      "label": "CachyOS \u2014 KDE Plasma desktop",
       "description": "Default CachyOS kernel (clang+ThinLTO, AutoFDO, EEVDF) + Plasma 6 desktop, full gaming stack (Steam, gamescope, mangohud, lutris, sunshine, Xbox controller), SteamOS-style switchable gamescope session, NVIDIA proprietary driver. CachyOS performance tunings.",
-      "image": "ghcr.io/cmspam/cache22-cachy-kde:rolling"
+      "image": "ghcr.io/ConorIA/cache22-cachy-kde:rolling"
     },
     {
       "id": "cachy-gnome",
-      "label": "CachyOS — GNOME desktop",
+      "label": "CachyOS \u2014 GNOME desktop",
       "description": "Default CachyOS kernel (clang+ThinLTO, AutoFDO, EEVDF) + GNOME Shell desktop, full gaming stack (Steam, gamescope, mangohud, lutris, sunshine, Xbox controller), NVIDIA proprietary driver. No SteamOS session switcher (KDE-only today).",
-      "image": "ghcr.io/cmspam/cache22-cachy-gnome:rolling"
+      "image": "ghcr.io/ConorIA/cache22-cachy-gnome:rolling"
     },
     {
       "id": "cachy-hyprland",
-      "label": "CachyOS — Hyprland desktop",
+      "label": "CachyOS \u2014 Hyprland desktop",
       "description": "Default CachyOS kernel (clang+ThinLTO, AutoFDO, EEVDF) + Hyprland Wayland compositor (waybar, rofi, swaync, hyprlock/hypridle/hyprpaper) behind the same plasma-login-manager greeter the kde variants use, full gaming stack (Steam, gamescope, mangohud, lutris, sunshine), NVIDIA proprietary driver. System-wide default config in /etc/xdg/hypr; bring your own dotfiles.",
-      "image": "ghcr.io/cmspam/cache22-cachy-hyprland:rolling"
+      "image": "ghcr.io/ConorIA/cache22-cachy-hyprland:rolling"
+    },
+    {
+      "id": "cachy-dockerhost",
+      "label": "CachyOS \u2014 Minimal Docker host",
+      "description": "Minimal headless Docker host: CachyOS kernel, NetworkManager, TPM2/LUKS support, distrobox. No GPU userland, desktop, virtualization or Flatpak.",
+      "image": "ghcr.io/ConorIA/cache22-cachy-dockerbox:rolling"
     }
   ]
 }

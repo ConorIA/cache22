@@ -1,0 +1,5 @@
+# cache22 manifest: cachy-dockerbox
+# family: cachy
+# Minimal Docker host for a ThinkCentre M900 Tiny. Deliberately omits `base`.
+core
+docker

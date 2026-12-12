@@ -1,0 +1,100 @@
+# cache22 — cachy core layer.
+# Minimal headless host: kernel, bootc/UKI/secure-boot plumbing, NetworkManager,
+# encryption + TPM2 support, distrobox (for cache22-shell) and a small ops kit.
+# Use INSTEAD of `base`, never alongside it. No GPU userland, no DKMS, no
+# desktop, no virtualization stack, no Flatpak.
+# Targeted at a Lenovo ThinkCentre M900 Tiny (Skylake, Intel iGPU).
+
+# ─── Base system ──────────────────────────────────────────
+base
+sudo
+intel-ucode
+# `linux-firmware` is a meta-package that pulls every vendor subpackage
+# (nvidia, amdgpu, mediatek, ...). Intel alone covers the Skylake iGPU.
+linux-firmware-intel
+
+# ─── Kernel ───────────────────────────────────────────────
+# Same kernel as the rest of the cachy family. No -headers: nothing in this
+# layer builds modules.
+linux-cachyos
+
+# ─── CachyOS infrastructure ───────────────────────────────
+cachyos-keyring
+cachyos-mirrorlist
+cachyos-v3-mirrorlist
+
+# ─── bootc + immutable infrastructure ─────────────────────
+bootc
+dracut
+ostree
+composefs
+skopeo
+umoci
+
+# ─── Bootloader + UKI ─────────────────────────────────────
+efibootmgr
+sbctl
+sbsigntools
+systemd-ukify
+libfaketime
+grub
+
+# ─── Encryption + TPM2 (dracut crypt/dm, cache22-encryption) ──
+cryptsetup
+device-mapper
+tpm2-tss
+tpm2-tools
+
+# ─── Storage ──────────────────────────────────────────────
+btrfs-progs
+xfsprogs
+dosfstools
+smartmontools
+
+# ─── Network ──────────────────────────────────────────────
+# NetworkManager is the cache22-wide choice (see 50-cache22.preset).
+networkmanager
+iptables
+nftables
+wireguard-tools
+
+# ─── Containers (cache22-shell frontend) ──────────────────
+# distrobox uses podman or docker, whichever is installed.
+distrobox
+
+# ─── Tools the cache22-* scripts call ─────────────────────
+python
+jq
+
+# ─── Ops tooling ──────────────────────────────────────────
+openssh
+mosh
+git
+rsync
+wget
+tmux
+nano
+tree
+ncdu
+unzip
+fastfetch
+stow
+usbutils
+dmidecode
+inetutils
+net-tools
+bind
+tcpdump
+nmap
+traceroute
+openbsd-netcat
+socat
+iperf3
+logrotate
+
+# ─── Shells ───────────────────────────────────────────────
+fish
+starship
+
+# ─── Memory ───────────────────────────────────────────────
+zram-generator

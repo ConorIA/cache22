@@ -161,13 +161,19 @@ RUN /tmp/cache22-build/scripts/apply-system-files.sh \
 
 RUN /tmp/cache22-build/scripts/patch-ostree-dracut.sh
 
-# Hack in HyperHDR here
-RUN HYPERHDR_URL=$(curl -fsSL https://api.github.com/repos/awawa-dev/HyperHDR/releases/latest \
-      | grep -o 'https://[^"]*x86_64\.pkg\.tar\.zst' | head -1) \
-    && echo "==> Installing HyperHDR from ${HYPERHDR_URL}" \
-    && curl -fsSL "${HYPERHDR_URL}" -o /tmp/hyperhdr.pkg.tar.zst \
-    && pacman -U --noconfirm /tmp/hyperhdr.pkg.tar.zst \
-    && rm /tmp/hyperhdr.pkg.tar.zst
+# Hack in HyperHDR here. Only for variants whose manifest includes the
+# bigscreen layer; skipped on minimal images such as cachy-dockerbox.
+RUN if sed -e 's/[[:space:]]*#.*$//' "/tmp/cache22-build/packages/manifests/${VARIANT}.manifest" \
+        | grep -qx bigscreen; then \
+        HYPERHDR_URL=$(curl -fsSL https://api.github.com/repos/awawa-dev/HyperHDR/releases/latest \
+          | grep -o 'https://[^"]*x86_64\.pkg\.tar\.zst' | head -1) \
+        && echo "==> Installing HyperHDR from ${HYPERHDR_URL}" \
+        && curl -fsSL "${HYPERHDR_URL}" -o /tmp/hyperhdr.pkg.tar.zst \
+        && pacman -U --noconfirm /tmp/hyperhdr.pkg.tar.zst \
+        && rm /tmp/hyperhdr.pkg.tar.zst; \
+    else \
+        echo "==> No bigscreen layer in manifest; skipping HyperHDR"; \
+    fi
 
 RUN /tmp/cache22-build/scripts/generate-initramfs.sh
 

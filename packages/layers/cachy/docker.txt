@@ -1,0 +1,10 @@
+# cache22 — cachy docker layer.
+# Docker hosts only. No podman; cache22-shell/distrobox falls back to docker.
+
+docker
+docker-compose
+# docker-buildx   # add for BuildKit-based `docker build`
+# containerd and runc come in as dependencies.
+
+# Cap container logs in /etc/docker/daemon.json (json-file is unbounded):
+#   { "log-driver": "json-file", "log-opts": { "max-size": "10m", "max-file": "3" } }
