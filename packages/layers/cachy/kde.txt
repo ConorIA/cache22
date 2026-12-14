@@ -58,6 +58,7 @@ kgpg
 gwenview
 okular
 spectacle
+tesseract-data-eng
 partitionmanager
 filelight
 kcolorchooser
