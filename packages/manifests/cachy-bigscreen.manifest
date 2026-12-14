@@ -1,10 +1,21 @@
-# cache22 manifest: cachy-kde
+# cache22 manifest: cachy-bigscreen
 # family: cachy
-# Full KDE Plasma desktop: gaming stack (Steam, gamescope, mangohud,
-# lutris, sunshine) + Bigscreen + SteamOS-style
+# Plasma Bigscreen on top of the full Plasma desktop, plus the gaming stack
+# (Steam, gamescope, mangohud, lutris, sunshine) and the SteamOS-style
 # switchable gamescope session (via the kde-gaming intersection layer).
-base
-desktop
+# Built from `core` and small capability layers instead of base/desktop.
+# Intel iGPU only.
+core
+podman
+storage
+audio
+bluetooth
+gpu-intel
+hardware
+network-extra
+dkms
+desktop-lite
+cli-extras
 gaming
 kde-gaming
 kde

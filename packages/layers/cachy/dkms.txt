@@ -1,0 +1,6 @@
+# cache22 — cachy DKMS build-toolchain layer.
+# Only needed while xone-dkms (gaming layer) is built into the image.
+# Remove this layer together with xone-dkms if the Xbox dongle driver goes.
+
+base-devel
+linux-cachyos-headers

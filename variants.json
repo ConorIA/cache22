@@ -53,7 +53,7 @@
       "id": "cachy-dockerhost",
       "label": "CachyOS \u2014 Minimal Docker host",
       "description": "Minimal headless Docker host: CachyOS kernel, NetworkManager, TPM2/LUKS support, distrobox. No GPU userland, desktop, virtualization or Flatpak.",
-      "image": "ghcr.io/ConorIA/cache22-cachy-dockerbox:rolling"
+      "image": "ghcr.io/ConorIA/cache22-cachy-dockerhost:rolling"
     }
   ]
 }

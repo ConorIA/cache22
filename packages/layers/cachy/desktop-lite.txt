@@ -1,0 +1,37 @@
+# cache22 — cachy desktop-lite layer.
+# The desktop-common pieces a Plasma/Bigscreen set-top actually uses, without
+# printing, scanning, OCR, virt-manager, veracrypt or the extra dev fonts.
+# GPU userland lives in gpu-intel. The system_files overlay of the same name
+# is a copy of the `desktop` overlay.
+
+# ─── Session plumbing ─────────────────────────────────────
+xorg-xwayland
+flatpak
+
+# ─── Apps ─────────────────────────────────────────────────
+# firefox is required by firefoxpwa (bigscreen layer).
+firefox
+pavucontrol
+sshfs
+
+# ─── Fonts ────────────────────────────────────────────────
+noto-fonts
+noto-fonts-emoji
+noto-fonts-extra
+ttf-dejavu
+ttf-liberation
+ttf-meslo-nerd
+
+# ─── GStreamer codec stack ────────────────────────────────
+gst-plugins-base
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+gst-libav
+
+# ─── Image format libraries ───────────────────────────────
+libheif
+libavif
+libjxl
+libraw
+webp-pixbuf-loader

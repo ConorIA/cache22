@@ -1,0 +1,11 @@
+# cache22 — cachy audio layer (PipeWire).
+
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+alsa-firmware
+alsa-plugins
+alsa-utils
+sof-firmware

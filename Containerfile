@@ -162,7 +162,7 @@ RUN /tmp/cache22-build/scripts/apply-system-files.sh \
 RUN /tmp/cache22-build/scripts/patch-ostree-dracut.sh
 
 # Hack in HyperHDR here. Only for variants whose manifest includes the
-# bigscreen layer; skipped on minimal images such as cachy-dockerbox.
+# bigscreen layer; skipped on minimal images such as cachy-dockerhost.
 RUN if sed -e 's/[[:space:]]*#.*$//' "/tmp/cache22-build/packages/manifests/${VARIANT}.manifest" \
         | grep -qx bigscreen; then \
         HYPERHDR_URL=$(curl -fsSL https://api.github.com/repos/awawa-dev/HyperHDR/releases/latest \

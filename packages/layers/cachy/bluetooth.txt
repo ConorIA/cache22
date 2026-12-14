@@ -1,0 +1,7 @@
+# cache22 — cachy bluetooth layer (remotes, controllers, headsets).
+
+bluez
+bluez-libs
+bluez-utils
+bluez-hid2hci
+bluez-obex

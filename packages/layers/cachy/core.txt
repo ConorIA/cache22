@@ -8,6 +8,10 @@
 # ─── Base system ──────────────────────────────────────────
 base
 sudo
+# Listed explicitly so a change to the `base` meta-package cannot drop them.
+less
+which
+e2fsprogs
 intel-ucode
 # `linux-firmware` is a meta-package that pulls every vendor subpackage
 # (nvidia, amdgpu, mediatek, ...). Intel alone covers the Skylake iGPU.
