@@ -39,8 +39,9 @@ jobs:
         include:
           # cachy family (CachyOS bore-lto kernel + repos)
           - { variant: cachy-bigscreen, family: cachy, base_image: docker.io/cachyos/cachyos-v3 }
+          - { variant: cachy-dockerhost, family: cachy, base_image: docker.io/cachyos/cachyos-v3 }
           # arch family (vanilla Arch + mainline linux)
-          - { variant: arch-bigscreen, family: arch,  base_image: docker.io/archlinux }
+          #- { variant: arch-bigscreen, family: arch,  base_image: docker.io/archlinux }
 
     steps:
       - name: Checkout
@@ -135,9 +136,13 @@ jobs:
           # transient runner-pool resource pressure can still bite —
           # cheap insurance.
           SDE=0
+          # Token for the Containerfile's HyperHDR release lookup (passed as
+          # a build secret so it never lands in an image layer or history).
+          printf '%s' "${{ secrets.GITHUB_TOKEN }}" > "$RUNNER_TEMP/gh_token"
           for attempt in 1 2 3; do
               echo "==> buildah bud attempt $attempt"
               if sudo buildah bud \
+                    --secret id=gh_token,src="$RUNNER_TEMP/gh_token" \
                     --build-arg BASE_IMAGE=${{ matrix.base_image }} \
                     --build-arg VARIANT_FAMILY=${{ matrix.family }} \
                     --build-arg VARIANT=${{ matrix.variant }} \

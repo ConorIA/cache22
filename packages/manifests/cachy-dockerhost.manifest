@@ -1,0 +1,8 @@
+# cache22 manifest: cachy-dockerhost
+# family: cachy
+# Minimal Docker host (hostname: dockerbox) for a ThinkCentre M900 Tiny.
+# Deliberately omits `base`. `dockerhost` is a system_files-only layer
+# (docker.service preset + healthcheck services).
+core
+docker
+dockerhost

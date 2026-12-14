@@ -1,0 +1,13 @@
+# cache22 — cachy hardware-enablement layer.
+# Power, sensors, firmware updates, Thunderbolt and CachyOS tuning.
+# No Realtek pieces: the NIC is an Intel I219-V on in-kernel e1000e and Wi-Fi
+# is Intel 8265 on iwlwifi (both covered by linux-firmware-intel in core).
+
+power-profiles-daemon
+upower
+cpupower
+lm_sensors
+fwupd
+bolt
+cachyos-settings
+cachyos-hooks

@@ -1,0 +1,21 @@
+# cache22 — cachy extra networking layer.
+# NetworkManager itself is in core. Dropped versus base: dnsmasq, dhcpcd,
+# dhclient, modemmanager, usb_modeswitch, conntrack-tools, r8152-dkms and
+# broadcom-wl-dkms.
+
+# ─── Wi-Fi ────────────────────────────────────────────────
+wpa_supplicant
+iwd
+wireless-regdb
+
+# ─── Local discovery, firewall ────────────────────────────
+nss-mdns
+ufw
+ethtool
+
+# ─── VPN plugins ──────────────────────────────────────────
+networkmanager-openvpn
+networkmanager-strongswan
+networkmanager-openconnect
+strongswan
+openconnect

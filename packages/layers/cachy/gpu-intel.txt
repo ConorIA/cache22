@@ -1,0 +1,27 @@
+# cache22 — cachy Intel iGPU layer.
+# Replaces the GPU sections of base and desktop for Intel-only hardware.
+# Dropped versus base/desktop: vulkan-radeon, vulkan-virtio, vulkan-swrast,
+# the lib32 radeon/virtio ICDs, xf86-video-amdgpu, linux-firmware-amdgpu and
+# amd-ucode. Add them back (or a gpu-amd layer) for AMD hardware.
+# intel-ucode and linux-firmware-intel live in core.
+
+# ─── 64-bit userland ──────────────────────────────────────
+mesa
+vulkan-icd-loader
+vulkan-intel
+vulkan-mesa-layers
+intel-media-driver
+intel-compute-runtime
+libva-utils
+vdpauinfo
+gst-plugin-va
+
+# ─── 32-bit (Steam, Wine) ─────────────────────────────────
+lib32-mesa
+lib32-vulkan-icd-loader
+lib32-vulkan-intel
+
+# ─── Diagnostics ──────────────────────────────────────────
+mesa-utils
+vulkan-tools
+drm-info

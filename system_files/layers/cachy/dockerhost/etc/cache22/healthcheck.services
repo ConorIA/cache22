@@ -1,0 +1,5 @@
+# dockerhost: if any of these is inactive across three consecutive boots,
+# cache22 rolls back to the previous deployment.
+docker.service
+sshd.service
+NetworkManager.service

@@ -1,0 +1,6 @@
+# cache22 — cachy ZFS layer.
+# Pre-built ZFS module for linux-cachyos plus userland. Only list this layer
+# in a manifest if the host actually mounts ZFS pools.
+
+linux-cachyos-zfs
+zfs-utils

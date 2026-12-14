@@ -1,0 +1,14 @@
+# cache22 — cachy podman layer.
+# Rootless Podman + Quadlet host stack. distrobox (in core) picks it up
+# automatically; skopeo is in core.
+# slirp4netns and fuse-overlayfs are kept exactly as in base so the working
+# Quadlet setup does not change; both are candidates to drop later (Podman 5
+# defaults to pasta, and rootless native overlay works on current kernels).
+
+podman
+podman-compose
+crun
+netavark
+aardvark-dns
+slirp4netns
+fuse-overlayfs

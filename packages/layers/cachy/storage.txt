@@ -1,0 +1,12 @@
+# cache22 — cachy storage layer.
+# Software RAID / LVM, network filesystems and removable-media filesystems.
+# btrfs-progs, xfsprogs, dosfstools and cryptsetup are already in core.
+# ZFS is deliberately not here; see zfs.txt.
+
+lvm2
+mdadm
+exfatprogs
+f2fs-tools
+nfs-utils
+samba
+smbclient

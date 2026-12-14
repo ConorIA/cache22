@@ -1,0 +1,38 @@
+# cache22 — cachy CLI comfort layer.
+# Everyday admin and troubleshooting tools from base that core leaves out.
+# Safe to remove from a manifest if the host is never logged into.
+
+bash-completion
+curl
+diffutils
+man-db
+man-pages
+bat
+fzf
+ripgrep
+fd
+btop
+htop
+vim
+micro
+nano-syntax-highlighting
+go-yq
+whois
+lsof
+pv
+zstd
+7zip
+zip
+unrar
+unarchiver
+python-pip
+python-virtualenv
+python-pipx
+iotop
+iftop
+nethogs
+bmon
+strace
+mtr
+sysstat
+inxi
