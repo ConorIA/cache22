@@ -163,11 +163,22 @@ RUN /tmp/cache22-build/scripts/patch-ostree-dracut.sh
 
 # Hack in HyperHDR here. Only for variants whose manifest includes the
 # bigscreen layer; skipped on minimal images such as cachy-dockerhost.
-RUN if sed -e 's/[[:space:]]*#.*$//' "/tmp/cache22-build/packages/manifests/${VARIANT}.manifest" \
+# The release lookup uses the GitHub API; unauthenticated calls from shared CI
+# runner IPs get rate-limited (HTTP 403), so CI passes a token as a build
+# secret (never an ARG, which would leak into the image history). Local
+# builds can pass an empty one: --secret id=gh_token,src=/dev/null
+RUN --mount=type=secret,id=gh_token \
+    if sed -e 's/[[:space:]]*#.*$//' "/tmp/cache22-build/packages/manifests/${VARIANT}.manifest" \
         | grep -qx bigscreen; then \
-        HYPERHDR_URL=$(curl -fsSL https://api.github.com/repos/awawa-dev/HyperHDR/releases/latest \
-          | grep -o 'https://[^"]*x86_64\.pkg\.tar\.zst' | head -1) \
-        && echo "==> Installing HyperHDR from ${HYPERHDR_URL}" \
+        AUTH=""; \
+        if [ -s /run/secrets/gh_token ]; then AUTH="Authorization: Bearer $(cat /run/secrets/gh_token)"; fi; \
+        HYPERHDR_URL=$(curl -fsSL ${AUTH:+-H "$AUTH"} https://api.github.com/repos/awawa-dev/HyperHDR/releases/latest \
+          | grep -o 'https://[^"]*x86_64\.pkg\.tar\.zst' | head -1); \
+        if [ -z "${HYPERHDR_URL}" ]; then \
+            echo "ERROR: could not resolve the HyperHDR release URL (GitHub API rate limit or outage?)" >&2; \
+            exit 1; \
+        fi; \
+        echo "==> Installing HyperHDR from ${HYPERHDR_URL}" \
         && curl -fsSL "${HYPERHDR_URL}" -o /tmp/hyperhdr.pkg.tar.zst \
         && pacman -U --noconfirm /tmp/hyperhdr.pkg.tar.zst \
         && rm /tmp/hyperhdr.pkg.tar.zst; \
